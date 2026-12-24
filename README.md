@@ -1,4 +1,4 @@
-# PokémonRL-Research: Baseline V2 Re-Implementation & Autonomous Long-Horizon RL Framework
+# PokeRLv2: Baseline V2 Re-Implementation & Autonomous Long-Horizon RL Framework
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Pytest Status](https://img.shields.io/badge/pytest-131%2F131%20passing%20(100%25)-brightgreen.svg)](tests/)
@@ -389,7 +389,7 @@ PokemonRL/
 
 ### 7.1 Setup Environment
 ```bash
-git clone https://github.com/zok213/PokemonRL-Research.git
+git clone https://github.com/zok213/PokeRLv2.git
 cd PokemonRL
 conda create -n pokemon_rl python=3.11 -y
 conda activate pokemon_rl
