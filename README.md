@@ -1,4 +1,4 @@
-# PokémonRL: Baseline V2 Re-Implementation & Autonomous Long-Horizon RL Framework
+# PokémonRL-Research: Baseline V2 Re-Implementation & Autonomous Long-Horizon RL Framework
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Pytest Status](https://img.shields.io/badge/pytest-131%2F131%20passing%20(100%25)-brightgreen.svg)](tests/)
@@ -195,6 +195,11 @@ To rigorously benchmark our reimplemented pipeline, we conduct live, synchronize
 - **Model 1 ("Their Baseline V2"):** The published 26.2M-step PPO baseline checkpoint (`external/.../poke_26214400.zip` by Pleines et al. / Peter Whidden).
 - **Model 2 ("Our Retrained Model"):** Our native, retrained Baseline V2 model (`models/baseline_v2_retrained.zip`).
 
+### Retraining Hardware & Training Provenance (Baseline V2 26.2M Steps)
+- **Compute Environment:** NVIDIA RTX 6000 Ada Generation (~50 GB VRAM quota), 64 vCPUs AMD Threadripper PRO 5995WX running 64 parallel headless PyBoy instances, 256 GB RAM.
+- **Training Run:** 200 PPO iterations at 2,048 rollout steps x 64 environments (= 131,072 steps/iter; 26,214,400 steps total), wall-clock 12 h 35 m 45 s, global average throughput 578.11 SPS, peak VRAM 8.42 GB.
+- **Key PPO Hyperparameters:** $\gamma = 0.997$, $\lambda_{\text{GAE}} = 0.95$, clip $\epsilon = 0.20$, $\eta = 2.5 \times 10^{-4}$ (linear annealing to 0), $c_{\text{ent}} = 0.01$, $c_{\text{vf}} = 0.50$.
+
 ### Live Dual Showdown Visual Dashboard
 
 ![Dual Comparison Dashboard](docs/assets/baseline_v2_model_comparison.png)
@@ -371,6 +376,9 @@ PokemonRL/
 │   ├── test_baseline_v2.py          # Dedicated Baseline V2 unit tests
 │   └── ...                          # 131 comprehensive pytest suites
 ├── docs/assets/                     # Documentation diagrams & screen captures
+├── crates/
+│   └── pokered_rust_core/           # Rust LR35902 vectorized emulator core & Rayon engine
+├── models/                          # Retrained Baseline V2 policy & affordance weights
 ├── saves/                           # Milestone save states (Boulder, Cascade, Thunder)
 └── README.md                        # Master documentation
 ```
@@ -381,7 +389,7 @@ PokemonRL/
 
 ### 7.1 Setup Environment
 ```bash
-git clone https://github.com/zok213/PokemonRL.git
+git clone https://github.com/zok213/PokemonRL-Research.git
 cd PokemonRL
 conda create -n pokemon_rl python=3.11 -y
 conda activate pokemon_rl

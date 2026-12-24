@@ -25,7 +25,7 @@ Standard deep RL (PPO, DQN, Dreamer) fails in Pokémon Red due to **Horizon Coll
 Any agent or contributor modifying this codebase **must** uphold the following invariants:
 
 1. **100% Test Pass Rate Mandate:**
-   - Every commit must pass all 54 unit and phase tests.
+   - Every commit must pass all 131 unit tests.
    - Run `python -m pytest tests/ phases/ -q`. Never commit code with failing tests.
 2. **Zero Memory-Freezing Cheats:**
    - Rubinstein's baseline used a Python script hack that froze the Safari Zone step counter (`wSafariSteps`). **We strictly forbid this.**
@@ -71,7 +71,7 @@ pip install -r requirements.txt
 ```bash
 python -m pytest tests/ phases/ -v
 ```
-**Expected Output:** `54 passed in ~6.0s` (100% Green).
+**Expected Output:** `131 passed` (100% Green).
 
 ### Step 4: Verify Native Simulation Throughput
 ```bash
