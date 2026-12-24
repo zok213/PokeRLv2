@@ -3,11 +3,11 @@ import sys
 import fitz  # PyMuPDF
 from playwright.sync_api import sync_playwright
 
-output_dir = r"d:\Gitrepo\PokemonRL\slides"
+output_dir = os.path.dirname(os.path.abspath(__file__))
 html_path = os.path.join(output_dir, "our_comparison_slides.html")
 pdf_path = os.path.join(output_dir, "our_comparison_slides.pdf")
-artifact_dir = r"C:\Users\Admin\.gemini\antigravity\brain\8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a"
-showdown_img = r"d:\Gitrepo\PokemonRL\docs\assets\baseline_v2_model_comparison.png"
+artifact_dir = r"<artifact_dir>"
+showdown_img = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "assets", "baseline_v2_model_comparison.png"))
 
 # Read image as base64 or file URL
 import base64

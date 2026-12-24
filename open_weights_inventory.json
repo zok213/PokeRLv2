@@ -1,7 +1,7 @@
 [
   {
     "file_name": "poke_439746560_steps.zip",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\PokemonRedExperiments\\baselines\\session_4da05e87_main_good\\poke_439746560_steps.zip",
+    "path": "external\\PokemonRedExperiments\\baselines\\session_4da05e87_main_good\\poke_439746560_steps.zip",
     "size_bytes": 6700161,
     "size_mb": 6.39,
     "framework": "Stable-Baselines3",
@@ -40,7 +40,7 @@
   },
   {
     "file_name": "poke_26214400.zip",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\PokemonRedExperiments\\v2\\runs\\poke_26214400.zip",
+    "path": "external\\PokemonRedExperiments\\v2\\runs\\poke_26214400.zip",
     "size_bytes": 15310088,
     "size_mb": 14.6,
     "framework": "Stable-Baselines3",
@@ -81,7 +81,7 @@
   },
   {
     "file_name": "battle_20251204_120117_final.zip",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\PokeRL\\final_models\\battle_20251204_120117\\battle_20251204_120117_final.zip",
+    "path": "external\\PokeRL\\final_models\\battle_20251204_120117\\battle_20251204_120117_final.zip",
     "size_bytes": 4565823,
     "size_mb": 4.35,
     "framework": "Stable-Baselines3",
@@ -121,7 +121,7 @@
   },
   {
     "file_name": "exploration_20251204_114057_final.zip",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\PokeRL\\final_models\\exploration_20251204_114057\\exploration_20251204_114057_final.zip",
+    "path": "external\\PokeRL\\final_models\\exploration_20251204_114057\\exploration_20251204_114057_final.zip",
     "size_bytes": 4565827,
     "size_mb": 4.35,
     "framework": "Stable-Baselines3",
@@ -161,7 +161,7 @@
   },
   {
     "file_name": "house_exit_20251204_112405_final.zip",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\PokeRL\\final_models\\house_exit_20251204_112405\\house_exit_20251204_112405_final.zip",
+    "path": "external\\PokeRL\\final_models\\house_exit_20251204_112405\\house_exit_20251204_112405_final.zip",
     "size_bytes": 4565823,
     "size_mb": 4.35,
     "framework": "Stable-Baselines3",
@@ -201,7 +201,7 @@
   },
   {
     "file_name": "best_model.pt",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\metamon\\metamon\\backend\\team_preview\\gen9ou_high_elo_v4\\best_model.pt",
+    "path": "external\\metamon\\metamon\\backend\\team_preview\\gen9ou_high_elo_v4\\best_model.pt",
     "size_bytes": 34679597,
     "size_mb": 33.07,
     "framework": "PyTorch / Metamon AMAGO",
@@ -209,7 +209,7 @@
   },
   {
     "file_name": "replays_v2_full_trial1_BEST.pt",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\metamon\\metamon\\baselines\\model_based\\pretrained_models\\replays_v2_full_trial1_BEST.pt",
+    "path": "external\\metamon\\metamon\\baselines\\model_based\\pretrained_models\\replays_v2_full_trial1_BEST.pt",
     "size_bytes": 14172532,
     "size_mb": 13.52,
     "framework": "PyTorch / Metamon AMAGO",
@@ -217,7 +217,7 @@
   },
   {
     "file_name": "replays_v2_small_trial1_BEST.pt",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\metamon\\metamon\\baselines\\model_based\\pretrained_models\\replays_v2_small_trial1_BEST.pt",
+    "path": "external\\metamon\\metamon\\baselines\\model_based\\pretrained_models\\replays_v2_small_trial1_BEST.pt",
     "size_bytes": 3281846,
     "size_mb": 3.13,
     "framework": "PyTorch / Metamon AMAGO",
@@ -225,7 +225,7 @@
   },
   {
     "file_name": "replays_v2_wins_only_trial1_BEST.pt",
-    "path": "D:\\Gitrepo\\PokemonRL\\external\\metamon\\metamon\\baselines\\model_based\\pretrained_models\\replays_v2_wins_only_trial1_BEST.pt",
+    "path": "external\\metamon\\metamon\\baselines\\model_based\\pretrained_models\\replays_v2_wins_only_trial1_BEST.pt",
     "size_bytes": 14172782,
     "size_mb": 13.52,
     "framework": "PyTorch / Metamon AMAGO",

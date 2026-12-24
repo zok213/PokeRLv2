@@ -7,7 +7,7 @@
 
 | Metadata Field | Value |
 |:---|:---|
-| **Target Commit** | [`0dd8f7f4c79b2754e43d6e289ca08350371a4766`](file:///d:/Gitrepo/PokemonRL) |
+| **Target Commit** | [`0dd8f7f4c79b2754e43d6e289ca08350371a4766`](.) |
 | **Commit Message** | `feat(baseline-v2): streamline authentic RL baseline, clean scratch files, and add turnkey launchers` |
 | **Target Subsystems** | `interactive/` suite, `src/pokemon_rl/agent/torch_policy.py`, `tests/test_structured_reward.py`, turnkey launchers |
 | **Emulator Target** | Game Boy Color / DMG (LR35902 CPU @ 4.194304 MHz), PyBoy 2.7.0, SDL2 GUI |
@@ -114,7 +114,7 @@ flowchart TD
 ## 3. Game Boy Emulation & Hardware Timing Synchrony
 
 ### The LR35902 CPU & Memory Access Architecture
-The emulator encapsulates PyBoy 2.7.0 running an authentic Game Boy DMG/Color hardware core. Unlike naive gym environments that access memory via high-level wrappers, [`interactive/emulator.py`](file:///d:/Gitrepo/PokemonRL/interactive/emulator.py) establishes zero-overhead direct byte indexing into the 8KB Work RAM (WRAM, `0xC000`–`0xDFFF`) and High RAM (HRAM, `0xFF80`–`0xFFFE`).
+The emulator encapsulates PyBoy 2.7.0 running an authentic Game Boy DMG/Color hardware core. Unlike naive gym environments that access memory via high-level wrappers, [`interactive/emulator.py`](interactive/emulator.py) establishes zero-overhead direct byte indexing into the 8KB Work RAM (WRAM, `0xC000`–`0xDFFF`) and High RAM (HRAM, `0xFF80`–`0xFFFE`).
 
 ```python
 # Direct Game Boy memory bus access (interactive/emulator.py:68-78)
@@ -162,7 +162,7 @@ sequenceDiagram
 
 ## 4. The Multimodal Observation Pipeline (`(1, 3, 128, 40)`)
 
-A critical contribution of commit `0dd8f7f` is [`interactive/policy/observation.py`](file:///d:/Gitrepo/PokemonRL/interactive/policy/observation.py), which reproduces Peter Whidden's exact observation tensor assembly. This allows loading pretrained Nature CNN checkpoints without any domain distribution mismatch.
+A critical contribution of commit `0dd8f7f` is [`interactive/policy/observation.py`](interactive/policy/observation.py), which reproduces Peter Whidden's exact observation tensor assembly. This allows loading pretrained Nature CNN checkpoints without any domain distribution mismatch.
 
 ### Observation Tensor Specification
 The observation tensor has dimensions $(1, 3, 128, 40)$, normalized as `float32` in the range $[0.0, 1.0]$. The 128 vertical rows are partitioned into specialized functional bands:
@@ -236,7 +236,7 @@ def make_reward_channel(r_val: float) -> np.ndarray:
 
 ## 5. Neural Policy Architecture & Weight Transfer
 
-Commit `0dd8f7f` implemented [`WhiddenPretrainedPolicy`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/torch_policy.py#L203-L263), a pure PyTorch model that directly loads the 2,145,384 trained parameters from Peter Whidden's 439M-step checkpoint (`poke_439746560_steps.zip`):
+Commit `0dd8f7f` implemented [`WhiddenPretrainedPolicy`](src/pokemon_rl/agent/torch_policy.py#L203-L263), a pure PyTorch model that directly loads the 2,145,384 trained parameters from Peter Whidden's 439M-step checkpoint (`poke_439746560_steps.zip`):
 
 ### Model Specification:
 * **Input:** Tensor $(B, 3, 128, 40)$
@@ -278,7 +278,7 @@ self.action_net.bias.data.copy_(sd["action_net.bias"])
 
 ## 6. Action Dispatch & Neuro-Symbolic Safety Layer
 
-One of the most powerful aspects of commit `0dd8f7f` is the tri-modal action dispatcher in [`interactive/policy/action_dispatch.py`](file:///d:/Gitrepo/PokemonRL/interactive/policy/action_dispatch.py). Standard flat RL fails in Pokémon Red because it cannot distinguish between narrative cutscenes, menu locks, tactical battles, and overworld navigation. 
+One of the most powerful aspects of commit `0dd8f7f` is the tri-modal action dispatcher in [`interactive/policy/action_dispatch.py`](interactive/policy/action_dispatch.py). Standard flat RL fails in Pokémon Red because it cannot distinguish between narrative cutscenes, menu locks, tactical battles, and overworld navigation. 
 
 Baseline V2 implements an intelligent **Neuro-Symbolic Mode Arbiter**:
 
@@ -340,7 +340,7 @@ Baseline V2 resolved this:
 ## 7. Reward Function Accounting & Anti-Stagnation Penalties
 
 ### The Monotone-Max Reward Formula
-Baseline V2 implements exact **monotone-max** reward accounting ([`interactive/reward/whidden.py`](file:///d:/Gitrepo/PokemonRL/interactive/reward/whidden.py)). Monotone-max guarantees that rewards cannot be farmed by oscillating across state transitions; the agent only earns rewards when achieving a new historical maximum:
+Baseline V2 implements exact **monotone-max** reward accounting ([`interactive/reward/whidden.py`](interactive/reward/whidden.py)). Monotone-max guarantees that rewards cannot be farmed by oscillating across state transitions; the agent only earns rewards when achieving a new historical maximum:
 
 $$r_t = 0.1 \times \left( \Delta r_{\text{event}} + \Delta r_{\text{level}} + \Delta r_{\text{badge}} + \Delta r_{\text{op\_lvl}} + r_{\text{heal}} + \Delta r_{\text{dead}} \right) + r_{\text{explore}} + r_{\text{anti\_stag}}$$
 
@@ -362,7 +362,7 @@ $$r_t = 0.1 \times \left( \Delta r_{\text{event}} + \Delta r_{\text{level}} + \D
 
 ## 8. Real-Time ANSI Terminal HUD & Visualizer
 
-In [`interactive/hud.py`](file:///d:/Gitrepo/PokemonRL/interactive/hud.py), Baseline V2 provides a zero-flicker, ANSI-escaped terminal heads-up display rendering full telemetry every 2 steps:
+In [`interactive/hud.py`](interactive/hud.py), Baseline V2 provides a zero-flicker, ANSI-escaped terminal heads-up display rendering full telemetry every 2 steps:
 
 ```
 ==========================================================================

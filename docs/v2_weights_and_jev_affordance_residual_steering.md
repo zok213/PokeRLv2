@@ -62,7 +62,7 @@ When $C_t \ge 2$, $\alpha$ forces the agent to obey the global A* pathfinder fro
 
 ## 3. Empirical Verification Results
 
-Tests executed on `D:\Gitrepo\PokemonRL` with unmodified `roms/pokemon_red.gb`:
+Tests executed on local repository root with unmodified `roms/pokemon_red.gb`:
 
 ```
 Step    1 | Oak's Lab    ( 5, 3) | HP=22/22 Lv=6 | V2: RIGHT (36%) -> Chosen: LEFT (76%) | Override: YES [Steered] | Context: exit_lab

@@ -6,7 +6,7 @@ A rigorous AI systems engineering guide to open model weights in the Pokémon RL
 
 ## 1. Discovered Open Weights Inventory (On-Disk & Online)
 
-Running [`scripts/inspect_open_weights.py`](file:///d:/Gitrepo/PokemonRL/scripts/inspect_open_weights.py) reveals **9 open model checkpoints** stored directly inside `external/`, plus access to 40+ foundation checkpoints on Hugging Face:
+Running [`scripts/inspect_open_weights.py`](scripts/inspect_open_weights.py) reveals **9 open model checkpoints** stored directly inside `external/`, plus access to 40+ foundation checkpoints on Hugging Face:
 
 ### A. Overworld Exploration Baselines (Stable-Baselines3 / PyTorch)
 1. **Peter Whidden V1 Checkpoint (`PokemonRedExperiments`)**:

@@ -174,7 +174,7 @@ flowchart TD
 - When an obstacle or ledge is encountered, A\* automatically plans the detour path around ledges, trees, and trainers without human intervention.
 
 #### 2. Exact Gen 1 Minimax Combat Engine (Eliminating the Lv 83 Grinding Crutch)
-- Plug in our existing [`Gen1CombatController`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/combat_controller.py):
+- Plug in our existing [`Gen1CombatController`](src/pokemon_rl/combat/combat_controller.py):
   - Uses exact Gen 1 15x15 type charts (Ghost/Psychic bug, Bug/Poison interactions).
   - Uses exact Base Speed Critical Hit probability: $P(\text{crit}) = \frac{\text{BaseSpeed}}{512}$.
   - Evaluates 3-turn Minimax/Expectimax search against deterministic trainer AI scripts.
@@ -213,7 +213,7 @@ flowchart TD
 To realize this system cleanly in `PokemonRL`:
 
 1. **Step 1: Adopt `decode.py` and `symbols.py` from `jpp`:**
-   - Ingest the pret/pokered WRAM symbol table into [`src/pokemon_rl/environment/wram_map.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/environment/wram_map.py) to provide 100% byte-accurate decoding of `wBattleMon`, `wEnemyMon`, `wJoyIgnore`, `wFontLoaded`, and `wPartyMons`.
+   - Ingest the pret/pokered WRAM symbol table into [`src/pokemon_rl/environment/wram_map.py`](src/pokemon_rl/environment/wram_map.py) to provide 100% byte-accurate decoding of `wBattleMon`, `wEnemyMon`, `wJoyIgnore`, `wFontLoaded`, and `wPartyMons`.
 2. **Step 2: Implement the Hierarchical A\* Warp Router:**
    - Create `src/pokemon_rl/navigation/occupancy_router.py` to replace static waypoints with dynamic A\* over PyBoy tilemaps.
 3. **Step 3: Connect `Gen1CombatController` to the Battle Branch:**

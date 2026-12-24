@@ -580,7 +580,7 @@ def main():
     print(f"\n[+] Saved side-by-side Game Boy comparison visual to: {output_path}")
 
     # Copy to artifact directory
-    artifact_dir = Path("C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a")
+    artifact_dir = Path("<artifact_dir>")
     if artifact_dir.exists():
         try:
             final_image.save(str(artifact_dir / "baseline_v2_model_comparison.png"))

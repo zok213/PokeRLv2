@@ -3,10 +3,10 @@ import sys
 import fitz  # PyMuPDF
 from playwright.sync_api import sync_playwright
 
-output_dir = r"d:\Gitrepo\PokemonRL\slides"
+output_dir = os.path.dirname(os.path.abspath(__file__))
 html_path = os.path.join(output_dir, "presentation.html")
 pdf_path = os.path.join(output_dir, "section4_architecture_presentation.pdf")
-artifact_dir = r"C:\Users\Admin\.gemini\antigravity\brain\8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a"
+artifact_dir = r"<artifact_dir>"
 
 html_content = """<!DOCTYPE html>
 <html lang="en">

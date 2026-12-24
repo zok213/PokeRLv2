@@ -4,7 +4,7 @@
 **Đối tượng sử dụng:** Sinh viên / Học viên cao học báo cáo chuyên đề trước Giáo sư và Lớp học  
 **Thời lượng dự kiến:** 20 – 25 phút thuyết trình + 10 phút Q&A phản biện  
 **Học kỳ áp dụng:** Semester 2026 – 2027  
-**Tài liệu tham chiếu chính:** [autonomous_rpg_agents_comprehensive_survey_2026.md](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/autonomous_rpg_agents_comprehensive_survey_2026.md)
+**Tài liệu tham chiếu chính:** [autonomous_rpg_agents_comprehensive_survey_2026.md](autonomous_rpg_agents_comprehensive_survey_2026.md)
 
 ---
 

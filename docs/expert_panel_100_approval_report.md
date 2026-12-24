@@ -5,11 +5,11 @@
 **Committee Size:** 100 Distinguished Expert Reviewers across 10 Specialized Colleges  
 **Status:** **UNANIMOUSLY APPROVED (100 / 100 EXPERTS VOTE YES)**  
 **Rounds to Full Consensus:** 2 iterations (Limit: <= 10 rounds)  
-**Interactive Dashboard:** [jrpg_interactive_survey_dashboard.html](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/jrpg_interactive_survey_dashboard.html)  
-**Survey Master Artifact:** [autonomous_rpg_agents_comprehensive_survey_2026.md](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/autonomous_rpg_agents_comprehensive_survey_2026.md)  
-**LaTeX Camera-Ready Paper:** [survey_paper_pokemon_rl_2026.tex](file:///d:/Gitrepo/Active%20Stereo%20RL/survey_paper_pokemon_rl_2026.tex)  
-**Master BibTeX Database:** [references_jrpg.bib](file:///d:/Gitrepo/Active%20Stereo%20RL/references_jrpg.bib) *(93 citations)*  
-**Master Reference Matrix Analysis:** [reference_matrix_comprehensive_analysis.md](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/reference_matrix_comprehensive_analysis.md)
+**Interactive Dashboard:** [jrpg_interactive_survey_dashboard.html](jrpg_interactive_survey_dashboard.html)  
+**Survey Master Artifact:** [autonomous_rpg_agents_comprehensive_survey_2026.md](autonomous_rpg_agents_comprehensive_survey_2026.md)  
+**LaTeX Camera-Ready Paper:** [survey_paper_pokemon_rl_2026.tex](../paper/survey_paper_pokemon_rl_2026.tex)  
+**Master BibTeX Database:** [references_jrpg.bib](../references_jrpg.bib) *(93 citations)*  
+**Master Reference Matrix Analysis:** [reference_matrix_comprehensive_analysis.md](reference_matrix_comprehensive_analysis.md)
 
 ---
 

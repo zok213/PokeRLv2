@@ -2,7 +2,7 @@
 
 **Project Benchmark:** *Pokémon Red* (Game Boy LR35902 / DMG-01 Hardware Disassembly: `pret/pokered`)  
 **Primary Baseline:** Pleines et al., *"Playing Pokémon Red via Reinforcement Learning"*, IEEE Conference on Games (CoG) 2025  
-**Core Repository:** [`d:\Gitrepo\PokemonRL`](file:///d:/Gitrepo/PokemonRL)  
+**Core Repository:** `PokemonRL` (GitHub: https://github.com/zok213/PokemonRL)  
 **Current Git Head:** Commit `f1e1ad8` on branch `main` (Verified Clean Working Tree)  
 **Verification Status:** **54/54 Automated Unit Tests Passing (100% Green Across All Modules)**  
 **Benchmark Throughput:** **18,741 SPS** (Native Numba LLVM JIT, `nogil=True`, OpenMP Multi-Core)  
@@ -69,16 +69,16 @@ To build an undeniably world-class autonomous JRPG agent, we must subject every 
 - **The Naive Stance:** *"Python's `multiprocessing` or `gym.vector.AsyncVectorEnv` with 32 workers is sufficient for training."*
 - **Adversarial Critique:** In a long-horizon JRPG requiring $5 \times 10^7$ to $1 \times 10^9$ interactions, Python multiprocessing hits a hard IPC serialization bottleneck. Every observation $(32 \times 3 \times 72 \times 80 = 552{,}960\text{ bytes})$ is pickled across OS socket pipes at 60 Hz, creating $>33\text{ MB/s}$ of continuous memory traffic and GIL contention. Simulation throughput caps at **~1,200 SPS**. Completing 1 Billion steps takes **9.6 to 11.5 days**. Furthermore, official `pufferlib 3.0.0` crashes on Windows with `ValueError: Unsupported system: Windows` because it hard-depends on Linux POSIX APIs (`mmap`, `/dev/shm`).
 - **Our Expert Production Resolution:**
-  1. We engineered [`NativeVectorEngine`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/env/native_vectorizer.py) using Numba's LLVM JIT compiler with `parallel=True, nogil=True, fastmath=True`. It decodes Game Boy WRAM, computes hardware action masks, and calculates PBRS potential rewards across CPU cores in pure machine code with zero GIL stalls.
+  1. We engineered [`NativeVectorEngine`](src/pokemon_rl/env/native_vectorizer.py) using Numba's LLVM JIT compiler with `parallel=True, nogil=True, fastmath=True`. It decodes Game Boy WRAM, computes hardware action masks, and calculates PBRS potential rewards across CPU cores in pure machine code with zero GIL stalls.
   2. Observation buffers are pre-allocated contiguous memory arenas wrapped directly via `torch.from_numpy()`, achieving **zero allocations** during rollouts.
   3. **Empirical Result:** Achieves **18,741 SPS** directly on Windows hardware.
-  4. For external compilation, we built the complete [`crates/pokered_rust_core`](file:///d:/Gitrepo/PokemonRL/crates/pokered_rust_core) Rust crate blueprint utilizing Rayon work-stealing multithreading, capable of exceeding **$100{,}000+$ SPS**.
+  4. For external compilation, we built the complete [`crates/pokered_rust_core`](crates/pokered_rust_core) Rust crate blueprint utilizing Rayon work-stealing multithreading, capable of exceeding **$100{,}000+$ SPS**.
 
 ### Debate 2: Agent Architecture — Monolithic End-to-End PPO vs. Decoupled Tactical Modules
 - **The Naive Stance:** *"A single monolithic CNN policy trained end-to-end with PPO should learn both world exploration and battle tactics."*
 - **Adversarial Critique:** In Pokémon Red, battle states constitute $<10\%$ of time but $100\%$ of catastrophic game-over risks (party blackouts reset coordinates to the last visited Pokémon Center). A single shared convolutional feature extractor suffers from severe **gradient interference**: the gradient signal for navigation rewards (moving across tiles) directly interferes with the gradient signal for turn-based damage calculation. Monolithic agents frequently spam non-damaging moves (`Growl`, `Tail Whip`) or switch Pokémon repeatedly until they faint.
 - **Our Expert Production Resolution:**
-  1. We decoupled navigation from tactical combat via [`MetamonBattleAdapter`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/metamon_adapter.py) and [`Gen1CombatController`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/combat_controller.py).
+  1. We decoupled navigation from tactical combat via [`MetamonBattleAdapter`](src/pokemon_rl/combat/metamon_adapter.py) and [`Gen1CombatController`](src/pokemon_rl/combat/combat_controller.py).
   2. Grounded directly in `pret/pokered` hardware assembly: full 15x15 Gen 1 type matrix (including historical engine bugs: Ghost 0.0x vs. Psychic, Bug/Poison mutual 2.0x), Base Speed-dependent critical hit formulas ($P(\text{crit}) = \text{BaseSpeed}/512$), the 1/256 accuracy glitch, and deterministic opponent AI preference modeling.
   3. When an encounter triggers (`wIsInBattle > 0`), control immediately transfers to the tactical battle module, preserving party HP with sub-15ms decision latency.
 
@@ -94,7 +94,7 @@ To build an undeniably world-class autonomous JRPG agent, we must subject every 
 - **The Naive Stance:** *"Entropy regularization in PPO will eventually stumble through bottlenecks like the Safari Zone."*
 - **Adversarial Critique (Pathology 4):** The Safari Zone has a strict 500-step counter (`wSafariSteps`, `0xD70D-0xD70E`). Reaching the Secret House for HM03 Surf requires a minimum of 288 optimal steps across 4 maps. Under random walk exploration, the probability of reaching the goal before step exhaustion is $P < 10^{-35}$. Rubinstein's PufferLib implementation openly used a Python script hack that froze the step counter in memory.
 - **Our Expert Production Resolution:**
-  1. We implemented a legitimate, cheat-free [`GoExploreArchive`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/exploration/go_explore.py) with Directed Frontier Distance (DFD) sampling.
+  1. We implemented a legitimate, cheat-free [`GoExploreArchive`](src/pokemon_rl/exploration/go_explore.py) with Directed Frontier Distance (DFD) sampling.
   2. State snapshots are compressed via XOR Delta Compression against map keyframes, achieving a **99.89% compression ratio** (32 KB WRAM $\to$ 103 bytes).
   3. Priority sampling focuses on frontier cells with highest milestone potential:
      $$\text{DFD}(c) = \text{MilestoneWeight} \cdot \text{RM\_State}(c) + \frac{\alpha}{\sqrt{N_{\text{visits}}(c) + 1}} + \text{NoveltyTiles}(c)$$
@@ -104,12 +104,12 @@ To build an undeniably world-class autonomous JRPG agent, we must subject every 
 
 ## 3. Current State: Repository Architecture & Open Weights
 
-### 3.1 Workspace Layout (`d:\Gitrepo\PokemonRL`)
+### 3.1 Workspace Layout (`PokemonRL/`)
 
 The codebase is organized as an installable Python package (`src/pokemon_rl/`) with parallel active research trees (`phases/`, `crates/`, `tests/`, `docs/`):
 
 ```
-d:\Gitrepo\PokemonRL\
+PokemonRL/
 ├── src\pokemon_rl\                        # Production core Python package
 │   ├── agent\                             # Decision engines
 │   │   ├── __init__.py                    # Exports RM, MultiModalPolicy, WarmStartedPolicy
@@ -212,7 +212,7 @@ Executed on Python 3.11.5 with full coverage of both `tests/` (49 tests) and `ph
 ```
 ============================= test session starts =============================
 platform win32 -- Python 3.11.5, pytest-7.4.0, pluggy-1.0.0
-rootdir: D:\Gitrepo\PokemonRL, configfile: pyproject.toml
+rootdir: <repo_root>, configfile: pyproject.toml
 collected 54 items
 
 tests/test_action_masker.py::test_hardware_joy_ignore_mask PASSED        [  1%]
@@ -277,7 +277,7 @@ phases/phase1_baseline_reimplementation/test_phase1_baseline.py::test_actor_crit
 
 ### 4.2 Head-to-Head Empirical Ablation Results
 
-Logged in [`phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json`](file:///d:/Gitrepo/PokemonRL/phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json):
+Logged in [`phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json`](phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json):
 
 ```mermaid
 xychart-beta
@@ -381,9 +381,9 @@ Because stochastic sampling over the softmax simplex guarantees $\mathcal{H}(\pi
 
 ## 7. Master Document Cross-References
 
-- **Master Technical Report & Monograph:** [`docs/course_project_master_report.md`](file:///d:/Gitrepo/PokemonRL/docs/course_project_master_report.md)
-- **High-Performance C++ & Rust Vectorization Guide:** [`docs/native_systems_vectorization_and_rust_guide.md`](file:///d:/Gitrepo/PokemonRL/docs/native_systems_vectorization_and_rust_guide.md)
-- **Open Weights Audit & Transfer Learning Guide:** [`docs/open_weights_and_transfer_learning.md`](file:///d:/Gitrepo/PokemonRL/docs/open_weights_and_transfer_learning.md)
-- **Head-to-Head Comparative Ablation Script:** [`phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py`](file:///d:/Gitrepo/PokemonRL/phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py)
-- **Verified Benchmark Data:** [`phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json`](file:///d:/Gitrepo/PokemonRL/phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json)
-- **Automated Unit Test Suite:** [`tests/`](file:///d:/Gitrepo/PokemonRL/tests) (54/54 tests passing across `tests/` and `phases/`)
+- **Master Technical Report & Monograph:** [`docs/course_project_master_report.md`](docs/course_project_master_report.md)
+- **High-Performance C++ & Rust Vectorization Guide:** [`docs/native_systems_vectorization_and_rust_guide.md`](docs/native_systems_vectorization_and_rust_guide.md)
+- **Open Weights Audit & Transfer Learning Guide:** [`docs/open_weights_and_transfer_learning.md`](docs/open_weights_and_transfer_learning.md)
+- **Head-to-Head Comparative Ablation Script:** [`phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py`](phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py)
+- **Verified Benchmark Data:** [`phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json`](phases/phase5_benchmarking_and_ablations/phase1_vs_phase3_comparison.json)
+- **Automated Unit Test Suite:** [`tests/`](tests) (54/54 tests passing across `tests/` and `phases/`)

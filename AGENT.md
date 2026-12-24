@@ -151,7 +151,7 @@ cd crates/pokered_rust_core && cargo build --release
 
 ## 7. Master Document Links
 
-- **Project Strategic Plan & State:** [`docs/project_plan_and_current_state.md`](file:///d:/Gitrepo/PokemonRL/docs/project_plan_and_current_state.md)
-- **Course Master Technical Report:** [`docs/course_project_master_report.md`](file:///d:/Gitrepo/PokemonRL/docs/course_project_master_report.md)
-- **High-Performance C++ & Rust Vectorization Guide:** [`docs/native_systems_vectorization_and_rust_guide.md`](file:///d:/Gitrepo/PokemonRL/docs/native_systems_vectorization_and_rust_guide.md)
-- **Open Model Weights & Transfer Learning Guide:** [`docs/open_weights_and_transfer_learning.md`](file:///d:/Gitrepo/PokemonRL/docs/open_weights_and_transfer_learning.md)
+- **Project Strategic Plan & State:** [`docs/project_plan_and_current_state.md`](docs/project_plan_and_current_state.md)
+- **Course Master Technical Report:** [`docs/course_project_master_report.md`](docs/course_project_master_report.md)
+- **High-Performance C++ & Rust Vectorization Guide:** [`docs/native_systems_vectorization_and_rust_guide.md`](docs/native_systems_vectorization_and_rust_guide.md)
+- **Open Model Weights & Transfer Learning Guide:** [`docs/open_weights_and_transfer_learning.md`](docs/open_weights_and_transfer_learning.md)

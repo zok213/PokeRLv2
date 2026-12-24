@@ -67,8 +67,6 @@ class RealPyBoyEnvironment:
             Path(rom_path),
             Path("roms/pokemon_red.gb"),
             Path("external/PokemonRedExperiments/PokemonRed.gb"),
-            Path("d:/Gitrepo/PokemonRL/roms/pokemon_red.gb"),
-            Path("d:/Gitrepo/PokemonRL/external/PokemonRedExperiments/PokemonRed.gb"),
             Path(__file__).resolve().parent.parent.parent.parent / "roms" / "pokemon_red.gb",
         ]
         found = None
@@ -97,10 +95,8 @@ class RealPyBoyEnvironment:
             state_candidates.append(Path(state_path))
         state_candidates.extend([
             Path("external/PokemonRedExperiments/has_pokedex_nballs.state"),
-            Path("d:/Gitrepo/PokemonRL/external/PokemonRedExperiments/has_pokedex_nballs.state"),
             Path("external/pokemonred_puffer/pyboy_states/has_pokedex_nballs.state"),
             Path("external/PokemonRedExperiments/init.state"),
-            Path("d:/Gitrepo/PokemonRL/external/PokemonRedExperiments/init.state"),
             Path(__file__).resolve().parent.parent.parent.parent / "external" / "PokemonRedExperiments" / "has_pokedex_nballs.state",
         ])
 

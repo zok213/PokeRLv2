@@ -15,7 +15,7 @@
 
 ## Completed This Session
 
-### 1. Bug Fix: `DecoupledCombatController` [`jrpg_production_pipeline.py`](file:///d:/Gitrepo/Active%20Stereo%20RL/jrpg_production_pipeline.py#L345-L368)
+### 1. Bug Fix: `DecoupledCombatController` [`jrpg_production_pipeline.py`](jrpg_production_pipeline.py#L345-L368)
 - **Was:** `return Action.A` — always pressed A, ignoring the computed `best_move_idx`
 - **Now:** Maps `best_move_idx` to Gen 1 battle menu 2×2 grid navigation:
   - Move 0 (top-left): `Action.A` (already selected)
@@ -24,7 +24,7 @@
   - Move 3 (bottom-right): `Action.DOWN`
 - Based on `wCurrentMenuItem` (`0xCC26`) cursor navigation logic
 
-### 2. New File: [`reward_machine_jrpg.py`](file:///d:/Gitrepo/Active%20Stereo%20RL/reward_machine_jrpg.py)
+### 2. New File: [`reward_machine_jrpg.py`](reward_machine_jrpg.py)
 Formal 16-state Reward Machine grounded in actual `pret/pokered` WRAM addresses:
 
 $$\mathcal{M} = \langle U, u_0, \Sigma, \delta, \sigma_R \rangle$$
@@ -37,7 +37,7 @@ $$\mathcal{M} = \langle U, u_0, \Sigma, \delta, \sigma_R \rangle$$
 - Max complete-game reward: 3,115 (8 badges + 4 Elite + 1 Champion + 1 HOF)
 - Grounded in: `wObtainedBadges` (`0xD356`), `wEventFlags` (`0xD747–0xD886`)
 
-### 3. New File: [`policy_network_multimodal.py`](file:///d:/Gitrepo/Active Stereo RL/policy_network_multimodal.py)
+### 3. New File: [`policy_network_multimodal.py`](policy_network_multimodal.py)
 Full multi-modal policy network (pure numpy, no PyTorch required):
 
 | Stream | Input Shape | Output | Architecture |
@@ -131,9 +131,9 @@ python jrpg_production_pipeline.py
 
 | File | Lines | Status | Description |
 |------|-------|--------|-------------|
-| [`main.tex`](file:///d:/Gitrepo/Active%20Stereo%20RL/main.tex) | 1,112 | ✅ Updated | Survey paper — Theorem 2, STAD, DFD, wJoyIgnore added |
-| [`jrpg_production_pipeline.py`](file:///d:/Gitrepo/Active%20Stereo%20RL/jrpg_production_pipeline.py) | 627 | ✅ Fixed | Combat controller nav bug fixed |
-| [`reward_machine_jrpg.py`](file:///d:/Gitrepo/Active%20Stereo%20RL/reward_machine_jrpg.py) | 550 | ✅ New | 16-state formal RM, 7/7 tests passing |
-| [`policy_network_multimodal.py`](file:///d:/Gitrepo/Active%20Stereo%20RL/policy_network_multimodal.py) | 598 | ✅ New | Multi-modal policy net, 7/7 tests passing |
-| [`unified_jrpg_agent_blueprint.py`](file:///d:/Gitrepo/Active%20Stereo%20RL/unified_jrpg_agent_blueprint.py) | 557 | ✅ Intact | Original blueprint (all assertions pass) |
-| [`references_jrpg.bib`](file:///d:/Gitrepo/Active%20Stereo%20RL/references_jrpg.bib) | ~95 | ✅ Intact | 95 verified BibTeX entries |
+| [`main.tex`](main.tex) | 1,112 | ✅ Updated | Survey paper — Theorem 2, STAD, DFD, wJoyIgnore added |
+| [`jrpg_production_pipeline.py`](jrpg_production_pipeline.py) | 627 | ✅ Fixed | Combat controller nav bug fixed |
+| [`reward_machine_jrpg.py`](reward_machine_jrpg.py) | 550 | ✅ New | 16-state formal RM, 7/7 tests passing |
+| [`policy_network_multimodal.py`](policy_network_multimodal.py) | 598 | ✅ New | Multi-modal policy net, 7/7 tests passing |
+| [`unified_jrpg_agent_blueprint.py`](unified_jrpg_agent_blueprint.py) | 557 | ✅ Intact | Original blueprint (all assertions pass) |
+| [`references_jrpg.bib`](../references_jrpg.bib) | ~95 | ✅ Intact | 95 verified BibTeX entries |

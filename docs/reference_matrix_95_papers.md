@@ -2,9 +2,9 @@
 ## Deep-Dive Academic Cross-Examination & Engineering Autopsy Across 95 Peer-Reviewed Papers
 
 **Target Manuscripts:**
-- Camera-Ready LaTeX Paper: [`survey_paper_pokemon_rl_2026.tex`](file:///d:/Gitrepo/Active%20Stereo%20RL/survey_paper_pokemon_rl_2026.tex)
-- Comprehensive Survey Monograph: [`autonomous_rpg_agents_comprehensive_survey_2026.md`](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/autonomous_rpg_agents_comprehensive_survey_2026.md)
-- Master BibTeX Database: [`references_jrpg.bib`](file:///d:/Gitrepo/Active%20Stereo%20RL/references_jrpg.bib)
+- Camera-Ready LaTeX Paper: [`survey_paper_pokemon_rl_2026.tex`](../paper/survey_paper_pokemon_rl_2026.tex)
+- Comprehensive Survey Monograph: [`autonomous_rpg_agents_comprehensive_survey_2026.md`](autonomous_rpg_agents_comprehensive_survey_2026.md)
+- Master BibTeX Database: [`references_jrpg.bib`](../references_jrpg.bib)
 
 ---
 

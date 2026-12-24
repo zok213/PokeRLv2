@@ -109,7 +109,7 @@ By combining the strengths of Jev (fast schema classification and SMDP macro-opt
 
 ### Upgrade C: Minimax Tactical Head Overcoming the Elite Four Grinding Trap
 - Jev lost 14 times at the Elite Four and required a Level 83 Charizard because it lacked deep combat search.
-- Our [`Gen1CombatController`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/combat_controller.py) and [`MetamonBattleAdapter`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/metamon_adapter.py) use exact Gen 1 15x15 type matrices, Base Speed crits, and deterministic opponent AI preference modeling.
+- Our [`Gen1CombatController`](src/pokemon_rl/combat/combat_controller.py) and [`MetamonBattleAdapter`](src/pokemon_rl/combat/metamon_adapter.py) use exact Gen 1 15x15 type matrices, Base Speed crits, and deterministic opponent AI preference modeling.
 - With our combat head, our agent will defeat the Elite Four on Attempt 1 at Level 48–52, shaving 10+ hours of grinding off Jev's 37h 40m time!
 
 ---

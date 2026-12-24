@@ -64,8 +64,8 @@ To turn `jevos` into a world-class, reliable autonomous system, we engineered fo
 We strictly decouple **High-Level Decision Forks** from **Low-Level Joypad Execution**:
 * **Level 1 (Macro Decision Level):** Invoked *only* at decision forks (path intersections, combat turn start, low-HP triage, dialogue prompts). `jevos` evaluates candidate affordances as $P(\text{yes})$ and selects the top macro-action.
 * **Level 2 (Hardware Execution Level):** The selected affordance is handed to deterministic execution engines:
-  - Navigation affordances $\to$ [`OccupancyGridRouter`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/navigation/occupancy_router.py) (A* pathfinding over the 20×18 collision grid).
-  - Combat affordances $\to$ [`DecoupledCombatController`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/combat_controller.py) & [`MacroActionCompiler`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/macro_action_compiler.py).
+  - Navigation affordances $\to$ [`OccupancyGridRouter`](src/pokemon_rl/navigation/occupancy_router.py) (A* pathfinding over the 20×18 collision grid).
+  - Combat affordances $\to$ [`DecoupledCombatController`](src/pokemon_rl/combat/combat_controller.py) & [`MacroActionCompiler`](src/pokemon_rl/agent/macro_action_compiler.py).
   - Primitive frames execute via 24-frame hardware pulses at **1,000+ FPS**.
 
 ```mermaid
@@ -114,9 +114,9 @@ $$P(o_k) = \frac{\exp\left((z_{\text{yes}}^{(k)} - z_{\text{no}}^{(k)}) / T\righ
 Where $T = 1.0$ is the calibration temperature. This ensures all candidate options compete fairly and sum to 100%.
 
 ### Improvement 3: Dual-Engine Resilience
-In [`src/pokemon_rl/agent/local_decision_policy.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/local_decision_policy.py):
-* **Primary Engine:** Queries the real local `jevos` HTTP daemon at `http://127.0.0.1:8017` via [`JevosLocalClient`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/local_decision_policy.py#L202-L268).
-* **Embedded Fallback Engine:** If the daemon is offline, queries [`LocalAffordancePolicy`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/local_decision_policy.py#L66-L196), a native PyTorch neural bilinear attention head that scores affordances in **< 2 ms on CPU** with zero network overhead.
+In [`src/pokemon_rl/agent/local_decision_policy.py`](src/pokemon_rl/agent/local_decision_policy.py):
+* **Primary Engine:** Queries the real local `jevos` HTTP daemon at `http://127.0.0.1:8017` via [`JevosLocalClient`](src/pokemon_rl/agent/local_decision_policy.py#L202-L268).
+* **Embedded Fallback Engine:** If the daemon is offline, queries [`LocalAffordancePolicy`](src/pokemon_rl/agent/local_decision_policy.py#L66-L196), a native PyTorch neural bilinear attention head that scores affordances in **< 2 ms on CPU** with zero network overhead.
 
 ### Improvement 4: Structured WRAM Feature Grounding
 We never feed raw, noisy pixel images or OCR text to `jevos`. We extract direct physical telemetry from Game Boy WRAM:
@@ -129,7 +129,7 @@ We never feed raw, noisy pixel images or OCR text to `jevos`. We extract direct 
 
 ## 3. Visualizer Interface Deconstruction (Matching the Screenshot)
 
-The web dashboard implemented in [`src/pokemon_rl/visualizer/jevos_dashboard.html`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/visualizer/jevos_dashboard.html) matches the visual design of the `feder-cr/jevos` Dino demonstration with complete fidelity:
+The web dashboard implemented in [`src/pokemon_rl/visualizer/jevos_dashboard.html`](src/pokemon_rl/visualizer/jevos_dashboard.html) matches the visual design of the `feder-cr/jevos` Dino demonstration with complete fidelity:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -192,7 +192,7 @@ Run either turnkey launcher from the root of the repository:
 Or double-click `launch_jevos_visualizer.bat`.
 
 The launcher will:
-1. Automatically start [`src/pokemon_rl/visualizer/jevos_server.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/visualizer/jevos_server.py) on `http://127.0.0.1:8080`.
+1. Automatically start [`src/pokemon_rl/visualizer/jevos_server.py`](src/pokemon_rl/visualizer/jevos_server.py) on `http://127.0.0.1:8080`.
 2. Automatically launch your default web browser to the dashboard.
 3. Begin streaming Game Boy frames, WRAM telemetry, and local affordance logits in real time!
 
@@ -223,10 +223,10 @@ pytest tests/ -v
 
 ## 6. Summary of Files Added / Modified
 
-1. [`src/pokemon_rl/visualizer/jevos_dashboard.html`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/visualizer/jevos_dashboard.html): Standalone HTML5 dashboard matching the `feder-cr/jevos` Dino layout with live canvas, JSON viewer, progress bars, and log.
-2. [`src/pokemon_rl/visualizer/jevos_server.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/visualizer/jevos_server.py): High-performance HTTP server streaming live frames, WRAM telemetry, and local affordance logits.
-3. [`src/pokemon_rl/visualizer/__init__.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/visualizer/__init__.py): Package initialization.
-4. [`launch_jevos_visualizer.bat`](file:///d:/Gitrepo/PokemonRL/launch_jevos_visualizer.bat): 1-click Windows batch launcher.
-5. [`launch_jevos_visualizer.ps1`](file:///d:/Gitrepo/PokemonRL/launch_jevos_visualizer.ps1): 1-click PowerShell launcher.
-6. [`tests/test_jevos_visualizer.py`](file:///d:/Gitrepo/PokemonRL/tests/test_jevos_visualizer.py): Unit tests for state snapshots, frame encoding, and HTTP endpoints.
-7. [`docs/jevos_local_affordance_visualizer_and_expert_critique.md`](file:///d:/Gitrepo/PokemonRL/docs/jevos_local_affordance_visualizer_and_expert_critique.md): Permanent documentation in repository.
+1. [`src/pokemon_rl/visualizer/jevos_dashboard.html`](src/pokemon_rl/visualizer/jevos_dashboard.html): Standalone HTML5 dashboard matching the `feder-cr/jevos` Dino layout with live canvas, JSON viewer, progress bars, and log.
+2. [`src/pokemon_rl/visualizer/jevos_server.py`](src/pokemon_rl/visualizer/jevos_server.py): High-performance HTTP server streaming live frames, WRAM telemetry, and local affordance logits.
+3. [`src/pokemon_rl/visualizer/__init__.py`](src/pokemon_rl/visualizer/__init__.py): Package initialization.
+4. [`launch_jevos_visualizer.bat`](launch_jevos_visualizer.bat): 1-click Windows batch launcher.
+5. [`launch_jevos_visualizer.ps1`](launch_jevos_visualizer.ps1): 1-click PowerShell launcher.
+6. [`tests/test_jevos_visualizer.py`](tests/test_jevos_visualizer.py): Unit tests for state snapshots, frame encoding, and HTTP endpoints.
+7. [`docs/jevos_local_affordance_visualizer_and_expert_critique.md`](docs/jevos_local_affordance_visualizer_and_expert_critique.md): Permanent documentation in repository.

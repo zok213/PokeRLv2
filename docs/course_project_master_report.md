@@ -3,7 +3,7 @@
 **Course Project Master Technical Report & Academic Defense Monograph**  
 **Benchmark Target:** *Pokémon Red* (Game Boy LR35902 / DMG-01)  
 **Primary Baseline:** Pleines et al., *"Playing Pokémon Red via Reinforcement Learning"*, IEEE Conference on Games (CoG) 2025 (IEEE Xplore Doc. 11114399)  
-**Repository:** [`d:\Gitrepo\PokemonRL`](file:///d:/Gitrepo/PokemonRL)  
+**Repository:** `PokemonRL` (GitHub: https://github.com/zok213/PokemonRL)  
 
 ---
 
@@ -194,7 +194,7 @@ flowchart TD
 
 ### 5.1 Upgrade 1: 16-State Formal Reward Machine
 
-Implemented in [`src/pokemon_rl/agent/reward_machine.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/reward_machine.py).
+Implemented in [`src/pokemon_rl/agent/reward_machine.py`](src/pokemon_rl/agent/reward_machine.py).
 
 Formally defined as a Mealy machine: $\mathcal{M} = \langle U, u_0, \Sigma, \delta, \sigma_R \rangle$
 - $U = \{U_0, U_1, \dots, U_{16}, U_{\text{win}}, U_{\text{terminal}}\}$ (18 states grounded in `pret/pokered` WRAM addresses).
@@ -245,7 +245,7 @@ stateDiagram-v2
 
 ### 5.2 Upgrade 2: Critic-Free Adaptive $\tau$-GRPO with STAD
 
-Implemented in [`src/pokemon_rl/systems/grpo.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/systems/grpo.py).
+Implemented in [`src/pokemon_rl/systems/grpo.py`](src/pokemon_rl/systems/grpo.py).
 
 Standard Actor-Critic algorithms require training a value network $V_\phi(s)$ via temporal difference updates. Over $300{,}000$ steps, non-stationary exploration causes $V_\phi(s)$ to drift catastrophically.
 
@@ -273,7 +273,7 @@ Because policy logits produce non-zero probabilities under softmax, $\text{STAD}
 
 ### 5.3 Upgrade 3: Go-Explore State Archive with Directed Frontier Distance (DFD)
 
-Implemented in [`src/pokemon_rl/exploration/go_explore.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/exploration/go_explore.py).
+Implemented in [`src/pokemon_rl/exploration/go_explore.py`](src/pokemon_rl/exploration/go_explore.py).
 
 To solve the 500-step Safari Zone wall without cheats, we deploy the Go-Explore architecture (Ecoffet et al., Nature 2021) with three SOTA innovations:
 
@@ -291,7 +291,7 @@ To solve the 500-step Safari Zone wall without cheats, we deploy the Go-Explore 
 
 ### 5.4 Upgrade 4: Zero-Leak Hardware Action Masking
 
-Implemented in [`src/pokemon_rl/env/action_masker.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/env/action_masker.py).
+Implemented in [`src/pokemon_rl/env/action_masker.py`](src/pokemon_rl/env/action_masker.py).
 
 Rather than hand-crafting brittle heuristics, our masker directly reads the Game Boy LR35902 CPU register:
 - **`wJoyIgnore` (`0xCD6B`):** The internal Game Boy CPU joypad suppression mask. When the game enters cutscenes, text printing, or evolution sequences, the Game Boy assembly writes an 8-bit mask of buttons to discard. Reading this guarantees **zero false positives and zero false negatives**.
@@ -302,7 +302,7 @@ Rather than hand-crafting brittle heuristics, our masker directly reads the Game
 
 ### 5.5 Upgrade 5: Decoupled Tactical Combat Head
 
-Implemented in [`src/pokemon_rl/combat/combat_controller.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/combat/combat_controller.py).
+Implemented in [`src/pokemon_rl/combat/combat_controller.py`](src/pokemon_rl/combat/combat_controller.py).
 
 Overworld exploration policies should not waste capacity memorizing combat permutations.
 - When `wIsInBattle` (`0xD057`) $> 0$, control switches to the decoupled combat controller.
@@ -319,7 +319,7 @@ Overworld exploration policies should not waste capacity memorizing combat permu
 
 ### 5.6 Upgrade 6: Feature Warm-Start Option 1 (Cross-Architecture Perception Transfer)
 
-Implemented in [`src/pokemon_rl/agent/torch_policy.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/torch_policy.py) and verified in [`phases/phase3_neuro_symbolic_upgrades/warm_started_policy_network.py`](file:///d:/Gitrepo/PokemonRL/phases/phase3_neuro_symbolic_upgrades/warm_started_policy_network.py).
+Implemented in [`src/pokemon_rl/agent/torch_policy.py`](src/pokemon_rl/agent/torch_policy.py) and verified in [`phases/phase3_neuro_symbolic_upgrades/warm_started_policy_network.py`](phases/phase3_neuro_symbolic_upgrades/warm_started_policy_network.py).
 
 #### The Cold-Start Perception Bottleneck
 In model-free DRL on pixel observations (Atari, Game Boy), agents spend their first $20\text{M}$--$50\text{M}$ environment steps learning rudimentary spatial filters (edge detection, solid obstacle identification, sprite separation from background tilemaps). In long-horizon JRPGs with sparse reward signals, random visual initialization wastes massive compute and causes early trajectories to bounce aimlessly between indoor walls.
@@ -381,7 +381,7 @@ $$\pi^*_{\mathcal{R}+F} = \pi^*_{\mathcal{R}} \quad \blacksquare$$
 
 ## 7. Comparative Empirical Ablation: Cold-Start Baseline vs. Warm-Started SOTA Agent
 
-Executed and verified in [`phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py`](file:///d:/Gitrepo/PokemonRL/phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py).
+Executed and verified in [`phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py`](phases/phase5_benchmarking_and_ablations/compare_phase1_vs_phase3.py).
 
 ### 7.1 Quantitative Head-to-Head Comparison
 
@@ -407,7 +407,7 @@ All components are covered by unit and integration tests across `tests/` and `ph
 ```
 ============================= test session starts =============================
 platform win32 -- Python 3.11.5, pytest-7.4.0
-rootdir: D:\Gitrepo\PokemonRL, configfile: pyproject.toml
+rootdir: <repo_root>, configfile: pyproject.toml
 collected 39 items
 
 tests/test_action_masker.py::test_hardware_joy_ignore_mask PASSED        [  2%]

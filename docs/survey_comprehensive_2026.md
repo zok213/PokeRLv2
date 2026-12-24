@@ -1,11 +1,11 @@
 # Autonomous Decision-Making in Long-Horizon JRPGs: A Comprehensive Survey from Deep Reinforcement Learning to Multi-Agent Foundation Models
 
 **Target Venue:** IEEE Transactions on Games (ToG) / ACM Computing Surveys (CSUR)  
-**Interactive Dashboard:** [jrpg_interactive_survey_dashboard.html](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/jrpg_interactive_survey_dashboard.html)  
-**LaTeX Camera-Ready Source:** [survey_paper_pokemon_rl_2026.tex](file:///d:/Gitrepo/Active%20Stereo%20RL/survey_paper_pokemon_rl_2026.tex)  
-**Master BibTeX Index:** [references_jrpg.bib](file:///d:/Gitrepo/Active%20Stereo%20RL/references_jrpg.bib) *(95 peer-reviewed citations)*  
-**Presentation & Defense Guide:** [seminar_presentation_and_defense_guide.md](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/seminar_presentation_and_defense_guide.md)  
-**Master Reference Matrix Analysis:** [reference_matrix_comprehensive_analysis.md](file:///C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/reference_matrix_comprehensive_analysis.md)
+**Interactive Dashboard:** [jrpg_interactive_survey_dashboard.html](jrpg_interactive_survey_dashboard.html)  
+**LaTeX Camera-Ready Source:** [survey_paper_pokemon_rl_2026.tex](../paper/survey_paper_pokemon_rl_2026.tex)  
+**Master BibTeX Index:** [references_jrpg.bib](../references_jrpg.bib) *(95 peer-reviewed citations)*  
+**Presentation & Defense Guide:** [seminar_presentation_and_defense_guide.md](seminar_presentation_and_defense_guide.md)  
+**Master Reference Matrix Analysis:** [reference_matrix_comprehensive_analysis.md](reference_matrix_comprehensive_analysis.md)
 
 ---
 
@@ -117,7 +117,7 @@ Even under an aggressive discount setting of $\gamma = 0.999$ ($\gamma \lambda =
 $$(\gamma \lambda)^K = (0.94905)^{25000} \approx 1.78 \times 10^{-568} \to 0$$
 Both dramatically underflow IEEE 754 float32 ($\approx 1.18 \times 10^{-38}$) and float64 ($\approx 2.23 \times 10^{-308}$) machine precision. Consequently, credit assignment signals numerically vanish to machine zero. **Flat model-free reinforcement learning is mathematically incapable of solving long-horizon JRPGs without structural temporal decomposition, action pruning, or save-state checkpointing.**
 
-![Theorem 1: Policy Gradient Attenuation in Long-Horizon JRPGs](C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/horizon_gradient_attenuation.png)
+![Theorem 1: Policy Gradient Attenuation in Long-Horizon JRPGs](figures/horizon_gradient_attenuation.png)
 
 ---
 
@@ -460,7 +460,7 @@ Traditional Python multiprocessing (`gym.vector`) maxes out at $1{,}000 - 2{,}00
 +--------------------------+------------------------------+--------------------+--------------------+
 ```
 
-![Simulation Throughput Across RL Systems Backends](C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/simulation_throughput_comparison.png)
+![Simulation Throughput Across RL Systems Backends](figures/simulation_throughput_comparison.png)
 
 ---
 
@@ -566,9 +566,9 @@ To derive the finite-horizon success probability within $N = 500$ steps, project
 $$P(\text{Success}) = \sum_{k=286}^{500} \binom{500}{k} (0.25)^k (0.75)^{500-k} < 10^{-35} \quad (\approx 2.4 \times 10^{-62})$$
 Even under an idealized directional bias without backtracking ($p = 0.50$, $\mu = 250$, $\sigma \approx 11.18$), $k = 286$ represents $z = 3.22$ standard deviations, yielding $P(\text{Success}) \approx 6.4 \times 10^{-4}$. Only with aggressive forward potential shaping ($p \ge 0.65$, $\mu = 325$) does completion become probable ($P > 0.95$). Because unguided exploration yields $P < 10^{-35}$, the 500-step counter inevitably triggers ejection, softlocking game completion since Surf is topologically indispensable for reaching late-game milestones. $\blacksquare$
 
-![Milestone Progression Depth Across Paradigms](C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/milestone_progression_depth.png)
+![Milestone Progression Depth Across Paradigms](figures/milestone_progression_depth.png)
 
-![Decision Latency vs Operational Cost Trade-Off](C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/latency_vs_cost_tradeoff.png)
+![Decision Latency vs Operational Cost Trade-Off](figures/latency_vs_cost_tradeoff.png)
 
 ---
 
@@ -602,7 +602,7 @@ To provide an exhaustive, standardized audit of autonomous game AI systems acros
 
 To beat *Pokémon Red* end-to-end **without manual reward shaping, without assembly breakpoint hooks, and without hardcoded script cheats**, we synthesize a unified neuro-symbolic hierarchical architecture:
 
-![Architectural Dataflow of Unified Neuro-Symbolic JRPG Engine](C:/Users/Admin/.gemini/antigravity/brain/8cc20e3b-7f6e-468d-87b5-eaa2aae2c87a/unified_neuro_symbolic_architecture_2026.png)
+![Architectural Dataflow of Unified Neuro-Symbolic JRPG Engine](figures/unified_neuro_symbolic_architecture_2026.png)
 
 ```mermaid
 flowchart TD
@@ -722,7 +722,7 @@ A persistent methodological hazard across empirical reinforcement learning is th
 
 ## 10. Comprehensive Master Bibliography (95 Peer-Reviewed Papers)
 
-The complete bibliography is cataloged in [references_jrpg.bib](file:///d:/Gitrepo/Active%20Stereo%20RL/references_jrpg.bib) across 10 technical categories:
+The complete bibliography is cataloged in [references_jrpg.bib](../references_jrpg.bib) across 10 technical categories:
 
 ### Category 1: JRPG, Pokémon & Turn-Based Strategy Game AI
 1. Pleines, Addis, Rubinstein, Zimmer, Preuss, Whidden. *Playing Pokémon Red via Deep Reinforcement Learning.* IEEE Conference on Games (CoG) 2025 (IEEE Xplore Doc. 11114399, arXiv:2502.19920).

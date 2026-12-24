@@ -63,11 +63,11 @@ Nhằm đảm bảo tính trung thực khoa học tuyệt đối (Academic Integ
 
 ### 2.1 Những Gì Chúng Ta Đã Xây Dựng Từ Đầu (Our Native Work)
 1. **Kiến trúc Engine Baseline V2 mô đun hóa hoàn chỉnh (`src/pokemon_rl/baseline_v2/`):**
-   * [`env.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/baseline_v2/env.py): Môi trường chuẩn Gym tương thích Game Boy, tự động quản lý nhịp Joypad 24 frame, không gian hành động rời rạc 7 chiều, quan sát đa phương thức và ngân sách bước động.
-   * [`reward.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/baseline_v2/reward.py): Tái lập trung thực hàm thưởng tuyến tính 4 thành phần ($R_{\text{event}} + R_{\text{nav}} + R_{\text{heal}} + R_{\text{lvl}}$), tách thành các hàm con kiểm thử độc lập.
-   * [`models.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/baseline_v2/models.py): Triển khai Actor-Critic kép trên cả **PyTorch** (`PleinesActorCriticTorch`) và **NumPy thuần túy** (`PleinesActorCriticNumPy`) với thuật toán GAE ($\gamma=0.997, \lambda=0.95$).
-   * [`reproduce.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/baseline_v2/reproduce.py): Bộ công cụ tái lập Bảng 3 trong bài báo gốc, kiểm chứng cả 6 biến thể cắt bỏ (ablations).
-   * [`evaluate.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/baseline_v2/evaluate.py): Khung đánh giá đa tập (multi-episode) chuẩn hóa.
+   * [`env.py`](src/pokemon_rl/baseline_v2/env.py): Môi trường chuẩn Gym tương thích Game Boy, tự động quản lý nhịp Joypad 24 frame, không gian hành động rời rạc 7 chiều, quan sát đa phương thức và ngân sách bước động.
+   * [`reward.py`](src/pokemon_rl/baseline_v2/reward.py): Tái lập trung thực hàm thưởng tuyến tính 4 thành phần ($R_{\text{event}} + R_{\text{nav}} + R_{\text{heal}} + R_{\text{lvl}}$), tách thành các hàm con kiểm thử độc lập.
+   * [`models.py`](src/pokemon_rl/baseline_v2/models.py): Triển khai Actor-Critic kép trên cả **PyTorch** (`PleinesActorCriticTorch`) và **NumPy thuần túy** (`PleinesActorCriticNumPy`) với thuật toán GAE ($\gamma=0.997, \lambda=0.95$).
+   * [`reproduce.py`](src/pokemon_rl/baseline_v2/reproduce.py): Bộ công cụ tái lập Bảng 3 trong bài báo gốc, kiểm chứng cả 6 biến thể cắt bỏ (ablations).
+   * [`evaluate.py`](src/pokemon_rl/baseline_v2/evaluate.py): Khung đánh giá đa tập (multi-episode) chuẩn hóa.
 2. **Hệ thống Kiểm thử Tự động (Automated Test Suite):**
    * Bộ 131 unit tests và integration tests bao phủ $100\%$ hợp đồng môi trường, ánh xạ bộ nhớ WRAM, tính toán ưu thế GAE và tính đúng đắn của autograd gradient trong PyTorch.
 
@@ -76,8 +76,8 @@ Cả hai tệp trọng số nén `.zip` đều được lưu trữ trực tiếp
 
 | Định Danh Mô Hình | Đường Dẫn Tệp | Dung Lượng | SHA-1 Hash | Ghi Chú Kỹ Thuật |
 | :--- | :--- | :---: | :---: | :--- |
-| **Model 1 ("Their Baseline V2")** | [`external/PokemonRedExperiments/v2/runs/poke_26214400.zip`](file:///d:/Gitrepo/PokemonRL/external/PokemonRedExperiments/v2/runs/poke_26214400.zip) | 15.3 MB | `9f55ae8aaa...` | Checkpoint 26.2M bước gốc của Pleines et al. |
-| **Model 2 ("Our Retrained Model")** | [`models/baseline_v2_retrained.zip`](file:///d:/Gitrepo/PokemonRL/models/baseline_v2_retrained.zip) | 13.4 MB | `0894985e5a...` | Checkpoint do chúng ta tự huấn luyện lại từ đầu |
+| **Model 1 ("Their Baseline V2")** | [`external/PokemonRedExperiments/v2/runs/poke_26214400.zip`](external/PokemonRedExperiments/v2/runs/poke_26214400.zip) | 15.3 MB | `9f55ae8aaa...` | Checkpoint 26.2M bước gốc của Pleines et al. |
+| **Model 2 ("Our Retrained Model")** | [`models/baseline_v2_retrained.zip`](models/baseline_v2_retrained.zip) | 13.4 MB | `0894985e5a...` | Checkpoint do chúng ta tự huấn luyện lại từ đầu |
 
 > [!IMPORTANT]
 > **Quy Tắc Thuật Ngữ Nghiêm Ngặt:** Luôn định danh Model 1 là **"Their Baseline V2"** và Model 2 là **"Our Retrained Model"**. Tuyệt đối không dùng cụm từ "fine-tuned" hay "fine-turn" vì đây là mô hình được huấn luyện lại độc lập từ đầu trên pipeline tái lập.
@@ -355,7 +355,7 @@ flowchart LR
 | **Thời gian trễ I/O, Logging & Probe 1M bước** | **135 giây** ($\approx 2\text{m } 15\text{s}$) | 26 lần probe kiểm tra WRAM và lưu trữ checkpoint SSD |
 | **Tốc độ lấy mẫu trung bình toàn cục** | **578.11 SPS** | $\frac{26{,}214{,}400 \text{ steps}}{45{,}345 \text{ giây}} = \mathbf{578.11 \text{ Steps/Second}}$ |
 
-* **Định kỳ Probe & Xuất Checkpoint:** Sau mỗi $1{,}000{,}000$ bước ($1\text{M}$ steps, tương ứng khoảng $28.8$ phút một lần), hệ thống tự động tạm dừng $5$ giây để chạy $1$ tập probe kiểm tra độ sâu bản đồ (ghi nhận số tọa độ $\langle \text{MapID}, x, y \rangle$ mới mở khóa) và lưu trạng thái vào đĩa. Checkpoint cuối cùng ở bước $26{,}214{,}400$ đạt trạng thái hội tụ tối ưu được nén thành [`models/baseline_v2_retrained.zip`](file:///d:/Gitrepo/PokemonRL/models/baseline_v2_retrained.zip) (13.4 MB).
+* **Định kỳ Probe & Xuất Checkpoint:** Sau mỗi $1{,}000{,}000$ bước ($1\text{M}$ steps, tương ứng khoảng $28.8$ phút một lần), hệ thống tự động tạm dừng $5$ giây để chạy $1$ tập probe kiểm tra độ sâu bản đồ (ghi nhận số tọa độ $\langle \text{MapID}, x, y \rangle$ mới mở khóa) và lưu trạng thái vào đĩa. Checkpoint cuối cùng ở bước $26{,}214{,}400$ đạt trạng thái hội tụ tối ưu được nén thành [`models/baseline_v2_retrained.zip`](models/baseline_v2_retrained.zip) (13.4 MB).
 
 ---
 

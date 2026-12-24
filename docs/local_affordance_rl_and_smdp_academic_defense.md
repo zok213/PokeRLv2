@@ -83,7 +83,7 @@ In web automation, `browser-use/jev-ultrafast` proved why affordance-based decis
 
 ## 4. How We Made It Work 100% Locally in `PokemonRL`
 
-We have implemented a **100% Local Decision RL Engine** in [`src/pokemon_rl/agent/local_decision_policy.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/agent/local_decision_policy.py):
+We have implemented a **100% Local Decision RL Engine** in [`src/pokemon_rl/agent/local_decision_policy.py`](src/pokemon_rl/agent/local_decision_policy.py):
 
 ```mermaid
 flowchart LR
@@ -120,7 +120,7 @@ flowchart LR
 2. **Local Reinforcement Learning Backward Pass:**
    - As verified in our automated test `test_local_policy_reinforcement_learning_backward`, policy gradients flow back through the entire network:
      $$\mathcal{L}_{\text{policy}}(\theta) = -\sum_{k} \log \pi_\theta(a_k | s_k) \cdot \hat{A}_k$$
-   - Can be trained directly using our [`AdaptiveTauGRPO`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/systems/grpo.py) engine across sibling rollouts.
+   - Can be trained directly using our [`AdaptiveTauGRPO`](src/pokemon_rl/systems/grpo.py) engine across sibling rollouts.
 3. **`JevosLocalClient`:**
    - Drop-in client that auto-detects if a local `jevos.exe serve` daemon is running on port 8017.
    - If present, delegates inference to `jevos`; if offline, seamlessly defaults to our native `LocalAffordancePolicy` with zero downtime.
@@ -152,4 +152,4 @@ All 67 automated unit and integration tests are passing cleanly:
 pytest tests phases -q
 # Output: 67 passed, 1 warning in 9.73s
 ```
-- Includes 5 new dedicated tests in [`tests/test_local_decision_policy.py`](file:///d:/Gitrepo/PokemonRL/tests/test_local_decision_policy.py) covering forward pass, single-digit millisecond latency, local RL policy gradient backpropagation, SMDP harness integration, and graceful offline fallback.
+- Includes 5 new dedicated tests in [`tests/test_local_decision_policy.py`](tests/test_local_decision_policy.py) covering forward pass, single-digit millisecond latency, local RL policy gradient backpropagation, SMDP harness integration, and graceful offline fallback.

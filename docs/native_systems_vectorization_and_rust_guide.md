@@ -77,7 +77,7 @@ Official PufferLib hard-depends on POSIX APIs (`mmap`, POSIX semaphores, raylib,
 ### Our Cross-Platform Solution:
 Instead of forcing Windows users to abandon their native environment or battle fragile POSIX emulators, we engineered a **two-tier high-performance architecture**:
 
-1. **Native LLVM Parallel Vectorizer (`NativeVectorEngine` in [`src/pokemon_rl/env/native_vectorizer.py`](file:///d:/Gitrepo/PokemonRL/src/pokemon_rl/env/native_vectorizer.py))**:
+1. **Native LLVM Parallel Vectorizer (`NativeVectorEngine` in [`src/pokemon_rl/env/native_vectorizer.py`](src/pokemon_rl/env/native_vectorizer.py))**:
    - Compiles parallel WRAM decoding, dynamic action masking from hardware register `wJoyIgnore` (`0xCD6B`), and PBRS potential reward shaping into native x86-64 machine instructions using Numba's LLVM backend.
    - Runs with `nogil=True` and `parallel=True` using OpenMP work threads across all CPU cores.
    - Wraps shared buffers into PyTorch Tensors via `torch.from_numpy()` with **zero memory allocations**.
@@ -103,7 +103,7 @@ Instead of forcing Windows users to abandon their native environment or battle f
 
 ## 4. Verification and Empirical Benchmark
 
-Our automated unit test in [`tests/test_native_vectorizer.py`](file:///d:/Gitrepo/PokemonRL/tests/test_native_vectorizer.py) validates the entire pipeline:
+Our automated unit test in [`tests/test_native_vectorizer.py`](tests/test_native_vectorizer.py) validates the entire pipeline:
 
 ```
 tests/test_native_vectorizer.py::test_native_vector_engine_init PASSED
