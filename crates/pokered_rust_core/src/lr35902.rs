@@ -28,6 +28,12 @@ pub struct GameBoyInstance {
     pub is_in_battle: u8,
 }
 
+impl Default for GameBoyInstance {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl GameBoyInstance {
     pub fn new() -> Self {
         Self {
@@ -43,7 +49,7 @@ impl GameBoyInstance {
 
     #[inline(always)]
     pub fn read_wram(&self, addr: usize) -> u8 {
-        if addr >= 0xC000 && addr < 0xE000 {
+        if (0xC000..0xE000).contains(&addr) {
             self.wram[addr - 0xC000]
         } else {
             0
@@ -52,7 +58,7 @@ impl GameBoyInstance {
 
     #[inline(always)]
     pub fn write_wram(&mut self, addr: usize, val: u8) {
-        if addr >= 0xC000 && addr < 0xE000 {
+        if (0xC000..0xE000).contains(&addr) {
             self.wram[addr - 0xC000] = val;
         }
     }
@@ -63,10 +69,10 @@ impl GameBoyInstance {
 
         // Apply action to coordinate movement
         match action {
-            4 => { if self.y_pos > 0 { self.y_pos -= 1; } } // UP
-            5 => { if self.y_pos < 255 { self.y_pos += 1; } } // DOWN
-            6 => { if self.x_pos > 0 { self.x_pos -= 1; } } // LEFT
-            7 => { if self.x_pos < 255 { self.x_pos += 1; } } // RIGHT
+            4 => self.y_pos = self.y_pos.saturating_sub(1), // UP
+            5 => self.y_pos = self.y_pos.saturating_add(1), // DOWN
+            6 => self.x_pos = self.x_pos.saturating_sub(1), // LEFT
+            7 => self.x_pos = self.x_pos.saturating_add(1), // RIGHT
             _ => {}
         }
 
@@ -82,5 +88,34 @@ impl GameBoyInstance {
         let mask = 0xFF; // All 8 actions enabled
 
         (reward, done, mask)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn movement_saturates_at_u8_bounds() {
+        let mut gb = GameBoyInstance {
+            x_pos: 0,
+            y_pos: 255,
+            ..Default::default()
+        };
+        gb.step(6); // LEFT
+        gb.step(5); // DOWN
+        assert_eq!(gb.x_pos, 0);
+        assert_eq!(gb.y_pos, 255);
+        assert_eq!(gb.read_wram(wram_addr::X_POS), 0);
+        assert_eq!(gb.read_wram(wram_addr::Y_POS), 255);
+    }
+
+    #[test]
+    fn wram_out_of_range_is_safe() {
+        let mut gb = GameBoyInstance::new();
+        gb.write_wram(0x1000, 42);
+        assert_eq!(gb.read_wram(0x1000), 0);
+        gb.write_wram(wram_addr::MAP_N, 7);
+        assert_eq!(gb.read_wram(wram_addr::MAP_N), 7);
     }
 }
