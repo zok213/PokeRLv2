@@ -426,3 +426,6 @@ This project is licensed under the MIT License. If you build upon this codebase 
   note={arXiv:2502.19920}
 }
 ```
+
+### ROM Notice
+This repository does not include, distribute, or endorse distribution of any copyrighted Game Boy ROM files. Users must provide their own legally obtained copy of Pokémon Red (`pokemonred.gb`) to use the emulation features.
