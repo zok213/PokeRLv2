@@ -148,7 +148,10 @@ class WRAMReader:
     """
     def __init__(self, mem: Any):
         if isinstance(mem, (bytearray, bytes)):
-            assert len(mem) == 8192, f"Expected 8KB WRAM (0xC000-0xDFFF), got {len(mem)} bytes"
+            if len(mem) not in (8192, 32768):
+                raise ValueError(
+                    f"Expected 8KB or 32KB WRAM buffer (8192 or 32768 bytes), got {len(mem)}"
+                )
             self.is_buffer = True
         else:
             self.is_buffer = False
@@ -333,11 +336,8 @@ class RewardMachine:
         # In pret/pokered, E4 events are tracked via specific encounter flags.
         # Simplified: we check badge count progression as proxy.
         elif u == "U10_EARTH_BADGE":
-            # All 8 badges obtained, now facing Elite Four
-            badge_byte = 0xFF  # would be read from wObtainedBadges
-            # Transition to Lorelei state when player enters Victory Road area
-            # (tracked via map-based event flag or dedicated E4 wEventFlag bit)
-            # For simulation: transition modeled as badge_count == 8
+            # All 8 badges obtained, now facing Elite Four.
+            # Tracked via badge + event flag until dedicated E4 flags are mapped.
             if "HAS_EARTH_BADGE" in props and "BEAT_GIOVANNI" in props:
                 return "U11_ELITE_LORELEI"
 
@@ -430,7 +430,7 @@ def build_wram_with_badges_and_flags(
     event_flags: Optional[Dict[Tuple[int, int], bool]] = None
 ) -> bytearray:
     """
-    Construct a 32KB WRAM bytearray with specified badge and event flag state.
+    Construct an 8KB WRAM bytearray (0xC000-0xDFFF) with specified badge and event flag state.
     Used in unit tests without requiring PyBoy emulator.
 
     Args:
@@ -438,7 +438,7 @@ def build_wram_with_badges_and_flags(
         event_flags: Dict mapping (byte_offset, bit_idx) -> True/False
 
     Returns:
-        32KB bytearray simulating Game Boy WRAM
+        8KB bytearray simulating Game Boy WRAM
     """
     mem = bytearray(8192)  # 8 KB WRAM (0xC000–0xDFFF)
 

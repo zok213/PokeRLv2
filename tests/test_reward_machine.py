@@ -95,3 +95,17 @@ def test_pbrs_potential_monotonicity():
         # Shaping F = gamma * Phi(s') - Phi(s) must be positive at gamma=0.997
         f_shaping = 0.997 * potentials[i + 1] - potentials[i]
         assert f_shaping > 0.0
+
+
+def test_wram_reader_supports_32kb_and_rejects_invalid_size():
+    buf_32k = bytearray(32768)
+    buf_32k[RAMMap.OBTAINED_BADGES - 0xC000] = RAMMap.BADGE_BOULDER
+    byte_off, bit_idx = RAMMap.EVENT_GOT_OAKS_PARCEL
+    buf_32k[(0xD747 + byte_off) - 0xC000] |= 1 << bit_idx
+
+    reader = WRAMReader(buf_32k)
+    assert reader.has_badge(RAMMap.BADGE_BOULDER)
+    assert reader.read_event_flag(*RAMMap.EVENT_GOT_OAKS_PARCEL)
+
+    with pytest.raises(ValueError, match="8192 or 32768"):
+        WRAMReader(bytearray(100))

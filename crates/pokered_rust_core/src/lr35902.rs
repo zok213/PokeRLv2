@@ -63,9 +63,20 @@ impl GameBoyInstance {
         }
     }
 
+    /// Reset emulator state to initial coordinates and clear WRAM.
+    pub fn reset(&mut self) {
+        self.wram.fill(0);
+        self.step_count = 0;
+        self.cur_map = 0;
+        self.x_pos = 5;
+        self.y_pos = 4;
+        self.badges = 0;
+        self.is_in_battle = 0;
+    }
+
     /// High-speed headless step execution
     pub fn step(&mut self, action: u8) -> (f32, bool, u8) {
-        self.step_count += 1;
+        self.step_count = self.step_count.saturating_add(1);
 
         // Apply action to coordinate movement
         match action {
