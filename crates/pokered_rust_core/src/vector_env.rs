@@ -18,6 +18,12 @@ impl VectorEnvironment {
         }
     }
 
+    /// Resize the vectorized batch, resetting all emulator instances.
+    pub fn resize(&mut self, num_envs: usize) {
+        self.instances = (0..num_envs).map(|_| GameBoyInstance::new()).collect();
+        self.num_envs = num_envs;
+    }
+
     /// Parallel step across all environments using Rayon work-stealing threadpool
     pub fn step_batch(
         &mut self,
@@ -28,7 +34,27 @@ impl VectorEnvironment {
         dones_out: &mut [u8],    // [B]
         masks_out: &mut [u8],    // [B, 8]
     ) {
-        assert_eq!(actions.len(), self.num_envs);
+        assert_eq!(
+            actions.len(),
+            self.num_envs,
+            "actions length must match num_envs"
+        );
+        assert!(
+            wrams_out.len() >= self.num_envs * 64,
+            "wrams_out buffer too small"
+        );
+        assert!(
+            rewards_out.len() >= self.num_envs,
+            "rewards_out buffer too small"
+        );
+        assert!(
+            dones_out.len() >= self.num_envs,
+            "dones_out buffer too small"
+        );
+        assert!(
+            masks_out.len() >= self.num_envs * 8,
+            "masks_out buffer too small"
+        );
 
         // Step each emulator in parallel
         let results: Vec<(f32, bool, u8, u8, u8, u8, u8)> = self
@@ -98,5 +124,50 @@ mod tests {
         assert!(masks.iter().all(|&m| m == 1));
         assert!((wrams[2] - 5.0 / 255.0).abs() < 1e-6);
         assert!((wrams[64 + 1] - 6.0 / 255.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn resize_updates_num_envs_and_resets_instances() {
+        let mut env = VectorEnvironment::new(2);
+        let actions = [5u8, 7u8];
+        let mut screens = vec![0u8; 2 * 3 * 72 * 80];
+        let mut wrams = vec![0.0f32; 2 * 64];
+        let mut rewards = vec![0.0f32; 2];
+        let mut dones = vec![0u8; 2];
+        let mut masks = vec![0u8; 2 * 8];
+        env.step_batch(
+            &actions,
+            &mut screens,
+            &mut wrams,
+            &mut rewards,
+            &mut dones,
+            &mut masks,
+        );
+        assert_eq!(env.instances[0].y_pos, 5);
+
+        env.resize(4);
+        assert_eq!(env.num_envs, 4);
+        assert_eq!(env.instances.len(), 4);
+        assert_eq!(env.instances[0].y_pos, 4);
+    }
+
+    #[test]
+    #[should_panic(expected = "wrams_out buffer too small")]
+    fn step_batch_rejects_short_wrams_buffer_before_stepping() {
+        let mut env = VectorEnvironment::new(2);
+        let actions = [5u8, 7u8];
+        let mut screens = vec![0u8; 2 * 3 * 72 * 80];
+        let mut wrams = vec![0.0f32; 10];
+        let mut rewards = vec![0.0f32; 2];
+        let mut dones = vec![0u8; 2];
+        let mut masks = vec![0u8; 2 * 8];
+        env.step_batch(
+            &actions,
+            &mut screens,
+            &mut wrams,
+            &mut rewards,
+            &mut dones,
+            &mut masks,
+        );
     }
 }
